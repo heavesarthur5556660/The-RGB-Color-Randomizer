@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Boredom Color Generator</title>
+    <style>
+        body {
+            background-color: #2f3542;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            transition: 0.3s; /* Makes the color change smooth */
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2 id="color-text">#2f3542</h2>
+        <button onclick="changeColor()">Change Color</button>
+    </div>
+
+    <script>
+        function changeColor() {
+            // Generate random numbers for Red, Green, and Blue (0 to 255)
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            
+            const newColor = `rgb(${r}, ${g}, ${b})`;
+            
+            // Change the background color of the page
+            document.body.style.backgroundColor = newColor;
+            
+            // Change the text to show the current RGB color
+            document.getElementById("color-text").innerText = newColor;
+        }
+    </script>
+
+</body>
+</html>
